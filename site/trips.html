@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Trips · Standstill</title><meta name="description" content="Record a trip and check it for fake phone towers."><meta name="theme-color" content="#120e0b">
+<meta property="og:title" content="Trips · Standstill"><meta property="og:description" content="Record a trip and check it for fake phone towers."><meta property="og:image" content="https://jukeiss.github.io/standstill/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="manifest" href="app.webmanifest"><link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css.css"></head>
+<body class="trips"><header class="top"><a class="name" href="./">Standstill</a><a href="setup.html">Set up</a><a href="trips.html" aria-current=page>Trips</a><a href="found.html">If you find one</a><a class="gh" href="https://github.com/jukeiss/standstill">GitHub</a></header>
+<main><canvas id="map" tabindex="0" aria-label="Map of your trips"></canvas><div class="mapbar" id="mapbar" hidden><span id="credit" hidden>© OpenStreetMap contributors</span><button id="streets" type="button">Show streets</button></div><div class="sheet"><div class="card" id="card"></div></div></main><div id="drop" hidden>Drop the file</div><input id="file" type="file" multiple hidden>
+<script type="module" src="js/trips.js"></script></body></html>

@@ -1,0 +1,12 @@
+{
+  "name": "standstill",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "python3 -m http.server 8137 --bind 127.0.0.1 -d site",
+    "test": "node test/decoder.mjs && node test/detector.mjs 15 && node test/trips.mjs 20 && node test/newcomer.mjs 20 && node test/friends.mjs 6 && node test/setup.mjs",
+    "test:site": "node test/site.mjs"
+  }
+}

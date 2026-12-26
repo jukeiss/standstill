@@ -1,0 +1,10 @@
+old version/
+my trips/
+.DS_Store
+node_modules/
+*.qmdl
+*.qmdl.gz
+*.pcapng
+*.gpx
+*.zip
+!site/assets/sample-trip.zip

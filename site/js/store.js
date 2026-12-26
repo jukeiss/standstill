@@ -1,0 +1,4 @@
+// Trips are kept in this browser, on this device. There's no server to send them to.
+let db; const open = () => db ??= new Promise((ok, no) => { const q = indexedDB.open('standstill', 1); q.onupgradeneeded = () => q.result.createObjectStore('trips', { keyPath: 'id' }); q.onsuccess = () => ok(q.result); q.onerror = () => { db = null; no(new Error('This browser won\'t let the page save trips. Turn off private browsing and try again.')); }; });
+const run = async (mode, f) => { const s = (await open()).transaction('trips', mode); return new Promise((ok, no) => { const q = f(s.objectStore('trips')); s.oncomplete = () => ok(q.result); s.onerror = s.onabort = () => no(new Error('This device is out of space for trips.')); }); };
+export const all = () => run('readonly', s => s.getAll()), get = id => run('readonly', s => s.get(id)), put = t => run('readwrite', s => s.put(t)), drop = id => run('readwrite', s => s.delete(id));
