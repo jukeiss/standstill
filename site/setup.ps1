@@ -31,8 +31,10 @@
     if ($tag -notmatch '^v\d') { throw "GitHub didn't say which version is newest. Try again in a few minutes." }
     $name = "rayhunter-$tag-windows-x86_64"; $zip = Join-Path $tmp 'r.zip'; $sha = Join-Path $tmp 'r.sha'
     try { Invoke-WebRequest -UseBasicParsing -Uri "$from/$name.zip" -OutFile $zip; Invoke-WebRequest -UseBasicParsing -Uri "$from/$name.zip.sha256" -OutFile $sha } catch { throw "The download didn't finish. Check your internet, then paste the line again." }
-    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne ((Get-Content $sha -Raw).Trim() -split '\s+')[0]) { throw "The download got damaged on the way, so I didn't use it. Paste the line again." }
-    Expand-Archive -Path $zip -DestinationPath $tmp
+    # plain .NET here, because Get-FileHash and Expand-Archive go missing when this window was opened from a newer PowerShell
+    $hasher = [Security.Cryptography.SHA256]::Create(); $got = [BitConverter]::ToString($hasher.ComputeHash([IO.File]::ReadAllBytes($zip))) -replace '-', ''
+    if ($got -ne ((Get-Content $sha -Raw).Trim() -split '\s+')[0]) { throw "The download got damaged on the way, so I didn't use it. Paste the line again." }
+    Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::ExtractToDirectory($zip, $tmp)
     $exe = Get-ChildItem -Path (Join-Path $tmp $name) -Filter 'installer.*' -ErrorAction SilentlyContinue | Where-Object { $_.Extension -eq '.exe' -or ($test -and $_.Extension -eq '.cmd') } | Select-Object -First 1
     if (-not $exe) { throw "The installer isn't there. Windows Defender may have blocked it, or the EFF changed how Rayhunter is packed." }
     Write-Host "Downloaded $tag and checked it."
